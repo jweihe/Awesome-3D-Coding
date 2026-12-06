@@ -39,6 +39,7 @@ Welcome to join our **3D Coding Hub** WeChat group to connect and exchange ideas
   - [Objects and Articulation](#objects-and-articulation)
   - [Scene Layout and Generation](#scene-layout-and-generation)
   - [Editing and Reconstruction](#editing-and-reconstruction)
+  - [World Models and Interaction](#world-models-and-interaction)
 - [Evaluation Metrics](#evaluation-metrics)
 - [Tools](#development-tools)
 - [Related Collections](#related-collections)
@@ -196,6 +197,7 @@ Compare a Blender asset against reference views, test a CAD solid against its de
 
 | System | Release date | Publication | Runtime | How it builds or edits 3D content | Resources |
 | --- | --- | --- | --- | --- | --- |
+| **WorldEdge** | [2026-11](https://arxiv.org/abs/2611.38361v1) | arXiv 2026 | MuJoCo (MJCF) | Uses structured scene plans and geometric verification to add task-conditioned rooms and articulated objects, preserving existing geometry, object identities, and interaction states. | [Paper](https://arxiv.org/abs/2611.38361) |
 | **HARMONY** | [2026-09](https://arxiv.org/abs/2609.26793v1) | arXiv 2026 | Blender | Reconstructs a single image as a compositional 3D scene. A VLM agent reasons hierarchically about placement (walls, then wall-mounted objects, then freestanding furniture), and silhouette and point-cloud refinement align the result with the image. Also releases the 300-scene HARMONY300 benchmark. | [Paper](https://arxiv.org/abs/2609.26793) · [Project](https://cwchenwang.github.io/harmony) · [Code](https://github.com/ShufanSun/harmony-release) · [Dataset](https://huggingface.co/datasets/ShufanSun/harmony) |
 | **SimWorlds** | [2026-07](https://arxiv.org/abs/2607.01766v1) | arXiv 2026 | Blender | Coordinates layout, physics solvers, and timing to build dynamic scenes from text. The reviewer inspects simulation state to diagnose motion failures. | [Paper](https://arxiv.org/abs/2607.01766) · [Project](https://dynsimworlds.github.io/) |
 | **SceneCode** | [2026-05](https://arxiv.org/abs/2605.19587v1) | arXiv 2026 | Blender Python → simulation assets | Turns a room brief into object requests, generates part-level programs, and assembles the results into an editable scene with articulated objects. | [Paper](https://arxiv.org/abs/2605.19587) |
@@ -220,6 +222,15 @@ Compare a Blender asset against reference views, test a CAD solid against its de
 | **Thinking in Blender (SEIG)** | [2026-06](https://arxiv.org/abs/2606.02580v1) | arXiv 2026 | Blender | Reconstructs one image as an editable scene by refining geometry, materials, composition, and lighting in stages. | [Paper](https://arxiv.org/abs/2606.02580) |
 | **VIGA** | [2026-01](https://arxiv.org/abs/2601.11109v1) | arXiv 2026 | Blender Python | Alternates between writing code, rendering a scene, and inspecting differences from the target to guide the next edit. | [Paper](https://arxiv.org/abs/2601.11109) · [Code](https://github.com/Fugtemypt123/VIGA) |
 | **BlenderAlchemy** | [2024-04](https://arxiv.org/abs/2404.17672v1) | ECCV 2024 | Blender | Proposes program edits and evaluates the renders against the visual goal. The examples show how changes to procedural materials affect a scene. | [Paper](https://arxiv.org/abs/2404.17672) · [Code](https://github.com/ianhuang0630/BlenderAlchemyOfficial) |
+
+### World Models and Interaction
+
+These systems use code to maintain world state or control interactions in 3D environments.
+
+| System | Release date | Publication | Runtime | Role of generated code | Resources |
+| --- | --- | --- | --- | --- | --- |
+| **AW-0 (Agentic World Action Models)** | [2026-10](https://arxiv.org/abs/2610.30136v1) | arXiv 2026 | Python skill APIs / RoboTwin 2.0 | Jointly predicts reusable Python skill programs, future video, and robot actions. Hybrid execution runs validated programs through perception and control APIs, falling back to predicted action chunks. | [Paper](https://arxiv.org/abs/2610.30136) · [Project](https://agentic-wam.github.io/) · [Code](https://github.com/ZhuoyangLiu2005/agentic-wam) · [Weights](https://huggingface.co/miniFranka/agentic-wam-pretrain-yamego3k-soup-e1) |
+| **Code World Model (CWM)** | [2026-08](https://arxiv.org/abs/2608.25927v1) | arXiv 2026 | Executable world state + MiniMax-H3 | A coding agent updates persistent world state with executable programs. Frame-wise proxies compiled from that state condition a video model to generate visual observations. | [Paper](https://arxiv.org/abs/2608.25927) · [Project](https://buaacyw.github.io/cwm/) · [Inference code](https://github.com/buaacyw/code-world-model) |
 
 <a name="evaluation-metrics"></a>
 
